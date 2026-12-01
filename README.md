@@ -1,115 +1,117 @@
-# 🎮 坦克大战 (Tank Battle Game)
+<div align="center">
 
-一个经典的坦克大战HTML5游戏，使用原生JavaScript开发，无需任何依赖。
+# 🎮 坦克大战 · Tank Battle
 
-![坦克大战](https://img.shields.io/badge/Game-Tank%20Battle-green)
-![HTML5](https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black)
-![License](https://img.shields.io/badge/License-MIT-blue)
+**一个文件就是全部游戏**：HTML5 Canvas + 原生 JavaScript，零依赖、零外部资源（音效由 WebAudio 现场合成）
 
-## 🎯 游戏特色
+[![HTML5](https://img.shields.io/badge/HTML5-Canvas-E34F26?logo=html5&logoColor=white)](https://developer.mozilla.org/docs/Web/API/Canvas_API)
+[![JS](https://img.shields.io/badge/JavaScript-ES6+-F7DF1E?logo=javascript&logoColor=black)]()
+[![deps](https://img.shields.io/badge/dependencies-0-brightgreen)]()
+[![single file](https://img.shields.io/badge/single--file-index.html-57a6ff)]()
+[![License](https://img.shields.io/badge/License-MIT-blue)]()
 
-- 🎮 经典坦克大战玩法
-- 🎨 炫酷的霓虹风格界面
-- 🤖 智能敌人AI
-- 📈 多关卡挑战系统
-- 💥 砖墙可被摧毁
-- 🏆 积分系统
+<img src="docs/screenshot-game.png" alt="游戏画面" width="620" />
 
-## 🎮 操作说明
+<sub>玩家（青色）在砖墙迷宫里守基地，敌军分轻/中/重三型从顶部压进；碎砖、弹道、爆炸粒子都是实时算的。</sub>
 
-| 按键 | 功能 |
-|------|------|
-| ⬆️⬇️⬅️➡️ 或 W A S D | 移动坦克 |
-| 空格键 | 发射子弹 |
-| P | 暂停/继续游戏 |
-
-## 🚀 快速开始
-
-### 方法一：直接打开
-1. 下载 `index.html` 文件
-2. 双击文件在浏览器中打开即可游戏
-
-### 方法二：使用本地服务器
-```bash
-# 使用 Python
-python -m http.server 8000
-
-# 使用 Node.js
-npx serve
-
-# 使用 PHP
-php -S localhost:8000
-```
-然后访问 `http://localhost:8000`
-
-### 方法三：在线游玩
-直接访问 GitHub Pages: https://yourusername.github.io/tank-battle-game/
-
-## 🎯 游戏目标
-
-- 🎖️ 消灭所有敌人坦克获得胜利
-- 🛡️ 保护你的基地（底部黄色区域）
-- 💔 你有3条生命，被击中会损失生命
-- ⬆️ 每通过一关，敌人数量和难度会增加
-
-## 🤖 敌人类型
-
-| 颜色 | 速度 | 血量 | 分数 |
-|------|------|------|------|
-| 🔴 红色 | 慢 | 1 | 100 |
-| 🟠 橙色 | 中 | 2 | 100 |
-| 🟣 紫色 | 快 | 3 | 100 |
-
-## 🛠️ 技术栈
-
-- **HTML5 Canvas** - 游戏渲染
-- **原生 JavaScript** - 游戏逻辑
-- **CSS3** - 界面样式
-
-## 📁 项目结构
-
-```
-tank-battle-game/
-│
-├── index.html      # 游戏主文件
-└── README.md       # 项目说明
-```
-
-## 🎨 截图
-
-游戏界面包含：
-- 炫酷的霓虹绿色主题
-- 实时显示生命、得分、关卡和敌人数量
-- 经典的砖墙地图设计
-
-## 🔮 未来计划
-
-- [ ] 添加音效和背景音乐
-- [ ] 更多关卡地图
-- [ ] 道具系统（护盾、加速等）
-- [ ] 双人对战模式
-- [ ] 移动端触控支持
-- [ ] 存档功能
-
-## 📄 许可证
-
-本项目采用 MIT 许可证 - 查看 [LICENSE](LICENSE) 文件了解详情
-
-## 🤝 贡献
-
-欢迎提交 Issue 和 Pull Request！
-
-1. Fork 本仓库
-2. 创建特性分支 (`git checkout -b feature/AmazingFeature`)
-3. 提交更改 (`git commit -m 'Add some AmazingFeature'`)
-4. 推送到分支 (`git push origin feature/AmazingFeature`)
-5. 创建 Pull Request
-
-## 📮 联系方式
-
-如有问题或建议，欢迎在 Issues 中提出！
+</div>
 
 ---
 
-⭐ 如果喜欢这个游戏，请给个 Star！⭐
+## 玩法
+
+守住底部基地，清空每一波敌军。**砖墙可以打穿，钢墙不行**——路是自己开的，也可能被自己堵死。
+
+| 按键 | 功能 |
+| --- | --- |
+| `W A S D` / `↑ ↓ ← →` | 移动 |
+| `空格` / `J` | 开火（按住连发） |
+| `P` | 暂停 / 继续 |
+| `R` | 重开 |
+| 移动端 | 屏幕下方虚拟方向键 + FIRE |
+
+通关条件：本关敌军全部消灭。基地被摧毁或三条命耗尽，本局结束。
+
+## 直接玩
+
+```bash
+# 方式一：双击 index.html 即可（无构建、无需服务器）
+# 方式二：起个静态服务器，方便手机同局域网试玩
+python -m http.server 8000
+```
+
+## 有什么
+
+| 系统 | 说明 |
+| --- | --- |
+| **三档敌军** | 轻型（1 血、慢）/ 中型（2 血、中速）/ 重型（3 血、快、射速高），血量越高分数越高 |
+| **四类地形** | 砖墙（可摧毁）、钢墙（挡弹不挡视野）、水面（挡车不挡弹，会动）、基地 |
+| **四种道具** | 护盾 6s / 速射 8s / 加命 / 清场，击毁敌军有 16% 概率掉落，随机出现在敌方位 |
+| **敌军 AI** | 60% 概率朝基地或玩家方向压进，其余随机游走；撞墙立即换向，与玩家对齐即开火 |
+| **打击感** | 炮口闪光、飞溅粒子、屏幕震动、爆炸余波，全部按 `dt` 计算，帧率无关 |
+| **音效** | WebAudio 振荡器合成，没有任何音频文件；可一键静音 |
+| **最高分** | `localStorage` 本地保存 |
+
+## 三个实现细节
+
+**1. 帧率无关的物理**
+
+所有速度都是「像素/秒」，每帧乘 `dt`（并夹在 50ms 上限内，防止切标签页回来时瞬移）：
+
+```js
+const dt = Math.min(0.05, (now - last) / 1000);
+tank.x += speed * dt;
+```
+
+**2. 分步移动，避免穿墙**
+
+子弹 400px/s，一帧就走 6.7px，直接判断会穿墙。所以按 5px 切片推进，每一小步都做碰撞检测：
+
+```js
+const steps = Math.max(1, Math.ceil(dist / 5));
+for (let s = 0; s < steps && !dead; s++) { /* 前进 dist/steps 并检测 */ }
+```
+
+**3. 地图只写 13×13，边框由代码补**
+
+手写 15 位字符串最容易错位。所以内部地图只写 13×13，四周一圈钢墙在构建时生成：
+
+```
+..#...#...#..       ===============
+..#...#...#..       =..#...#...#..=
+.....P.......  →    =.....P.......=
+.....#B#.....       =.....#B#.....=
+                    ===============
+```
+
+## 关卡
+
+三张地图循环，难度按关卡递增：敌军总数 `4 + 2×关卡`，同时在场上限 `3 + 关卡/2`（最多 6），重型单位从第 3 关开始出现。
+
+| 关卡 | 特点 |
+| --- | --- |
+| 1 | 对称砖墙迷宫，适合熟悉手感 |
+| 2 | 中段水池 + 双层钢墙，走位空间被切碎 |
+| 3 | 回字形堡垒，基地被砖墙层层包住，得自己打出门 |
+
+## 目录
+
+```
+tank-battle-game/
+├── index.html              # 全部内容：结构 + 样式 + 游戏逻辑
+├── docs/
+│   ├── screenshot-game.png
+│   └── screenshot-start.png
+└── README.md
+```
+
+## 优化方向
+
+- [ ] 敌人寻路：现在是「朝目标方向 + 撞墙换向」，可换成 BFS/A* 找最近通路
+- [ ] 关卡编辑器：把地图从字符串改成可视化编辑，导出 JSON
+- [ ] 双人对战：分屏或同一画布双人，共用键盘映射
+- [ ] 移动端体感：陀螺仪或摇杆替代方向键
+
+## License
+
+MIT
