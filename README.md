@@ -99,11 +99,24 @@ for (let s = 0; s < steps && !dead; s++) { /* 前进 dist/steps 并检测 */ }
 ```
 tank-battle-game/
 ├── index.html              # 全部内容：结构 + 样式 + 游戏逻辑
+├── tests/
+│   └── smoke.js            # 冒烟检查：语法 + DOM 节点 + 无外部资源
 ├── docs/
 │   ├── screenshot-game.png
 │   └── screenshot-start.png
+├── LICENSE
 └── README.md
 ```
+
+## 自检
+
+单文件项目没有构建环节，改完容易「静默坏掉」（比如改了 id 但 JS 没跟上）。用一条命令兜住：
+
+```bash
+node tests/smoke.js
+```
+
+检查四项：内联脚本能否通过 `node --check`、必需 DOM 节点是否齐全、是否引用了外部资源（本项目号称断网可玩）、文件体积是否在合理区间。
 
 ## 优化方向
 
